@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="JARVIS AI Assistant - Multi API + Energy Matter HUD"/>
 <meta name="theme-color" content="#001a33"/>
-<title>J.A.R.V.I.S - Multi API AI Assistant</title>
+<title>J.A.R.V.I.S - Multi API AI Assistant V2</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%2300d4ff'/></svg>">
 
 <style>
@@ -30,33 +30,34 @@ body::after{
 
 /* ENERGY MATTER FIELD */
 #energyCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.energy-vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.5) 100%)}
+.energy-vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.55) 100%)}
 .energy-scan{position:fixed;left:0;right:0;height:1px;top:-5%;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent,#00d4ff,transparent);box-shadow:0 0 20px #00d4ff;opacity:.25;animation:scan 8s linear infinite}
 @keyframes scan{to{top:105%}}
 
-.top-bar{position:fixed;top:20px;right:20px;display:flex;gap:12px;align-items:center;z-index:100}
+.top-bar{position:fixed;top:20px;right:20px;display:flex;gap:10px;align-items:center;z-index:100}
 .provider-badge{padding:6px 14px;border-radius:20px;font-size:11px;letter-spacing:2px;background:rgba(0,30,50,.85);border:1px solid rgba(0,212,255,.3);color:#00d4ff;transition:.3s;backdrop-filter:blur(10px)}
 .provider-badge.groq{color:#ff9944;border-color:#ff9944;box-shadow:0 0 15px rgba(255,153,68,.4)}
 .provider-badge.openai{color:#00ffaa;border-color:#00ffaa;box-shadow:0 0 15px rgba(0,255,170,.4)}
 .provider-badge.gemini{color:#8ab4ff;border-color:#8ab4ff;box-shadow:0 0 15px rgba(138,180,255,.4)}
 .provider-badge.openrouter{color:#d7a7ff;border-color:#d7a7ff;box-shadow:0 0 15px rgba(215,167,255,.4)}
 .provider-badge.custom{color:#ffe66d;border-color:#ffe66d;box-shadow:0 0 15px rgba(255,230,109,.4)}
-.icon-btn{background:rgba(0,30,50,.85);border:1px solid rgba(0,212,255,.4);color:#00d4ff;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;transition:.3s;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
-.icon-btn:hover{box-shadow:0 0 20px rgba(0,212,255,.6);transform:rotate(90deg)}
+.icon-btn{background:rgba(0,30,50,.85);border:1px solid rgba(0,212,255,.4);color:#00d4ff;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;transition:.3s;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.icon-btn:hover{box-shadow:0 0 20px rgba(0,212,255,.6);transform:scale(1.08)}
+.icon-btn.muted{opacity:.45;border-color:#ff3366;color:#ff3366}
 
-.hud{position:relative;width:100%;max-width:800px;padding:40px 30px;display:flex;flex-direction:column;align-items:center;gap:22px;z-index:2}
+.hud{position:relative;width:100%;max-width:820px;padding:30px 25px;display:flex;flex-direction:column;align-items:center;gap:18px;z-index:2}
 .system-readout{position:fixed;left:20px;top:20px;z-index:20;font:10px/1.7 'Courier New',monospace;letter-spacing:2px;color:rgba(0,212,255,.55);text-shadow:0 0 8px #00d4ff;pointer-events:none}
 .system-readout b{color:#00ffaa}
-.rings-wrapper{position:relative;width:340px;height:340px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-.ring{position:absolute;border-radius:50%;border:2px solid rgba(0,212,255,.4);box-shadow:0 0 30px rgba(0,212,255,.4),inset 0 0 30px rgba(0,212,255,.2);pointer-events:none}
-.ring-1{width:220px;height:220px;animation:spin 12s linear infinite;border-style:dashed}
-.ring-2{width:280px;height:280px;animation:spinReverse 20s linear infinite;border-color:rgba(0,212,255,.25)}
-.ring-3{width:340px;height:340px;border-top-color:transparent;border-bottom-color:transparent;animation:spin 8s linear infinite}
-.ring-4{width:310px;height:150px;border-color:rgba(0,255,170,.18);transform:rotate(35deg);animation:orbit 9s linear infinite}
+.rings-wrapper{position:relative;width:300px;height:300px;display:flex;align-items:center;justify-content:center;margin-bottom:5px;cursor:pointer}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(0,212,255,.4);box-shadow:0 0 30px rgba(0,212,255,.4),inset 0 0 30px rgba(0,212,255,.2);pointer-events:none;transition:.4s}
+.ring-1{width:190px;height:190px;animation:spin 12s linear infinite;border-style:dashed}
+.ring-2{width:245px;height:245px;animation:spinReverse 20s linear infinite;border-color:rgba(0,212,255,.25)}
+.ring-3{width:300px;height:300px;border-top-color:transparent;border-bottom-color:transparent;animation:spin 8s linear infinite}
+.ring-4{width:275px;height:130px;border-color:rgba(0,255,170,.22);transform:rotate(35deg);animation:orbit 9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}} @keyframes spinReverse{to{transform:rotate(-360deg)}}
 @keyframes orbit{to{transform:rotate(395deg)}}
 
-.core{position:relative;width:140px;height:140px;display:flex;align-items:center;justify-content:center;z-index:5}
+.core{position:relative;width:125px;height:125px;display:flex;align-items:center;justify-content:center;z-index:5}
 .core-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#00d4ff 0%,#0066aa 40%,#001a33 80%);box-shadow:0 0 60px #00d4ff,inset 0 0 40px rgba(255,255,255,.4);transition:.3s}
 .core-inner::after{content:'';position:absolute;inset:13%;border-radius:50%;border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 0 20px rgba(255,255,255,.4)}
 .core-pulse{position:absolute;width:100%;height:100%;border-radius:50%;border:3px solid #00d4ff;animation:pulse 2s ease-out infinite;pointer-events:none}
@@ -67,44 +68,50 @@ body::after{
 .core.error .core-inner{background:radial-gradient(circle,#ff3366 0%,#660000 60%,#330000 100%);box-shadow:0 0 80px #ff3366}
 @keyframes coreBeat{from{transform:scale(1)}to{transform:scale(1.1)}}
 
-.waveform{display:flex;gap:6px;height:50px;align-items:center;opacity:.3;transition:.3s}
-.waveform.active{opacity:1}.waveform span{width:4px;height:10px;background:#00d4ff;border-radius:2px;box-shadow:0 0 10px #00d4ff}
+.waveform{display:flex;gap:6px;height:40px;align-items:center;opacity:.3;transition:.3s}
+.waveform.active{opacity:1}.waveform span{width:4px;height:8px;background:#00d4ff;border-radius:2px;box-shadow:0 0 10px #00d4ff}
 .waveform.active span{animation:wave .8s ease-in-out infinite}
 .waveform span:nth-child(2){animation-delay:.1s}.waveform span:nth-child(3){animation-delay:.2s}.waveform span:nth-child(4){animation-delay:.3s}.waveform span:nth-child(5){animation-delay:.4s}.waveform span:nth-child(6){animation-delay:.5s}.waveform span:nth-child(7){animation-delay:.4s}.waveform span:nth-child(8){animation-delay:.3s}.waveform span:nth-child(9){animation-delay:.2s}.waveform span:nth-child(10){animation-delay:.1s}
-@keyframes wave{0%,100%{height:10px}50%{height:45px}}
+@keyframes wave{0%,100%{height:8px}50%{height:38px}}
 
-.status{font-size:14px;letter-spacing:4px;color:#00d4ff;text-shadow:0 0 10px #00d4ff;font-weight:600;text-align:center;min-height:20px}
-.transcript{width:100%;max-height:200px;overflow-y:auto;padding:15px;background:rgba(0,30,50,.5);border:1px solid rgba(0,212,255,.3);border-radius:8px;font-size:14px;line-height:1.6;backdrop-filter:blur(10px);min-height:60px}
+.status{font-size:13px;letter-spacing:4px;color:#00d4ff;text-shadow:0 0 10px #00d4ff;font-weight:600;text-align:center;min-height:20px}
+.transcript{width:100%;max-height:240px;overflow-y:auto;padding:16px;background:rgba(0,25,45,.6);border:1px solid rgba(0,212,255,.3);border-radius:10px;font-size:14px;line-height:1.65;backdrop-filter:blur(12px);min-height:80px;box-shadow:inset 0 0 25px rgba(0,212,255,.06)}
 .transcript::-webkit-scrollbar{width:6px}.transcript::-webkit-scrollbar-thumb{background:#00d4ff;border-radius:3px}
-.msg{margin-bottom:8px;word-wrap:break-word}.msg.user{color:#7fdbff}.msg.ai{color:#00ffaa}.msg .label{font-weight:bold;margin-right:6px;opacity:.7}
+.msg{margin-bottom:10px;word-wrap:break-word;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.msg.user{color:#8be4ff}.msg.ai{color:#00ffaa}.msg .label{font-weight:bold;margin-right:8px;opacity:.75;font-size:12px;letter-spacing:1px}
+.msg code{background:rgba(0,212,255,.15);padding:2px 6px;border-radius:4px;font-family:'Courier New',monospace;color:#fff;font-size:13px}
+.msg strong{color:#fff;font-weight:600}
+
 .typing{display:flex;gap:6px;padding:4px 16px;justify-content:flex-start;width:100%}.typing[hidden]{display:none}
 .typing span{width:8px;height:8px;border-radius:50%;background:#00ffaa;box-shadow:0 0 10px #00ffaa;animation:bounce 1.4s infinite}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
-@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
 
-.controls{display:flex;gap:12px;margin-top:5px;flex-wrap:wrap;justify-content:center}
-.btn{padding:14px 28px;background:linear-gradient(135deg,#005577,#00aadd);color:#fff;border:1px solid #00d4ff;border-radius:6px;font-size:13px;letter-spacing:3px;font-weight:600;cursor:pointer;box-shadow:0 0 20px rgba(0,212,255,.4);transition:.3s;display:flex;align-items:center;gap:10px;font-family:inherit}
-.btn:hover{box-shadow:0 0 30px rgba(0,212,255,.8);transform:translateY(-2px)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn.ghost{background:transparent;box-shadow:none}.btn.ghost:hover{background:rgba(0,212,255,.1)}
-.btn .dot{width:10px;height:10px;border-radius:50%;background:#ff3366;box-shadow:0 0 10px #ff3366;transition:.3s}.btn.active .dot{background:#00ffaa;box-shadow:0 0 15px #00ffaa;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}
+.controls{display:flex;gap:10px;margin-top:2px;flex-wrap:wrap;justify-content:center}
+.btn{padding:12px 22px;background:linear-gradient(135deg,#005577,#00aadd);color:#fff;border:1px solid #00d4ff;border-radius:6px;font-size:12px;letter-spacing:2px;font-weight:600;cursor:pointer;box-shadow:0 0 20px rgba(0,212,255,.35);transition:.25s;display:flex;align-items:center;gap:8px;font-family:inherit}
+.btn:hover{box-shadow:0 0 28px rgba(0,212,255,.75);transform:translateY(-2px)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.ghost{background:rgba(0,30,50,.4);box-shadow:none}.btn.ghost:hover{background:rgba(0,212,255,.15)}
+.btn .dot{width:9px;height:9px;border-radius:50%;background:#ff3366;box-shadow:0 0 10px #ff3366;transition:.3s}.btn.active .dot{background:#00ffaa;box-shadow:0 0 15px #00ffaa;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}
 
-.text-input-row{display:flex;gap:10px;width:100%}.text-input-row input{flex:1;padding:12px 18px;background:rgba(0,30,50,.7);border:1px solid rgba(0,212,255,.4);border-radius:8px;color:#00d4ff;font-size:14px;outline:none;font-family:inherit;transition:.3s}
+.text-input-row{display:flex;gap:10px;width:100%}.text-input-row input{flex:1;padding:12px 18px;background:rgba(0,30,50,.75);border:1px solid rgba(0,212,255,.4);border-radius:8px;color:#00d4ff;font-size:14px;outline:none;font-family:inherit;transition:.3s}
 .text-input-row input:focus{border-color:#00d4ff;box-shadow:0 0 15px rgba(0,212,255,.5)}.text-input-row input::placeholder{color:rgba(0,212,255,.4)}.text-input-row .btn{padding:12px 20px;letter-spacing:0}
 
 /* MULTI API SETTINGS */
-.settings{width:100%;padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(0,15,28,.82);border:1px solid rgba(0,212,255,.28);border-radius:12px;backdrop-filter:blur(15px);box-shadow:0 0 30px rgba(0,212,255,.08)}
+.settings{width:100%;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:rgba(0,15,28,.88);border:1px solid rgba(0,212,255,.35);border-radius:12px;backdrop-filter:blur(16px);box-shadow:0 0 35px rgba(0,212,255,.12)}
 .settings[hidden]{display:none}.setting-full{grid-column:1/-1}.setting-label{display:block;font-size:10px;letter-spacing:2px;color:#70eaff;margin:2px 0 6px}
-.settings input,.settings select{width:100%;padding:10px 14px;background:rgba(0,30,50,.8);border:1px solid rgba(0,212,255,.4);border-radius:6px;color:#00d4ff;font-size:13px;outline:none;font-family:inherit}
-.settings input:focus,.settings select:focus{border-color:#00d4ff;box-shadow:0 0 15px rgba(0,212,255,.5)}
-.settings select option{background:#001a33;color:#00d4ff}.setting-actions{display:flex;gap:8px;grid-column:1/-1}.setting-actions .btn{padding:9px 15px;font-size:10px;letter-spacing:1px}
-.api-note{font-size:10px;line-height:1.5;color:rgba(170,235,255,.6);grid-column:1/-1}.api-note b{color:#00ffaa}
+.settings input,.settings select,.settings textarea{width:100%;padding:10px 14px;background:rgba(0,30,50,.85);border:1px solid rgba(0,212,255,.4);border-radius:6px;color:#00d4ff;font-size:13px;outline:none;font-family:inherit}
+.settings textarea{resize:vertical;min-height:60px;line-height:1.4}
+.settings input:focus,.settings select:focus,.settings textarea:focus{border-color:#00d4ff;box-shadow:0 0 15px rgba(0,212,255,.5)}
+.settings select option{background:#001a33;color:#00d4ff}.setting-actions{display:flex;gap:8px;grid-column:1/-1;flex-wrap:wrap}.setting-actions .btn{padding:9px 15px;font-size:10px;letter-spacing:1.5px}
+.api-note{font-size:10px;line-height:1.5;color:rgba(170,235,255,.65);grid-column:1/-1}.api-note b{color:#00ffaa}
 
 /* HUD DATA */
-.hud-data{position:fixed;right:20px;bottom:20px;z-index:20;text-align:right;font:9px/1.7 'Courier New',monospace;letter-spacing:1px;color:rgba(0,212,255,.45);pointer-events:none}
-.hud-data b{color:rgba(0,255,170,.8)}
+.hud-data{position:fixed;right:20px;bottom:20px;z-index:20;text-align:right;font:9px/1.7 'Courier New',monospace;letter-spacing:1px;color:rgba(0,212,255,.5);pointer-events:none}
+.hud-data b{color:rgba(0,255,170,.85)}
 
 @media(max-width:600px){
- .hud{padding:20px 15px;gap:15px}.rings-wrapper{width:240px;height:240px}.ring-1{width:160px;height:160px}.ring-2{width:200px;height:200px}.ring-3{width:240px;height:240px}.ring-4{width:220px;height:100px}.core{width:100px;height:100px}
- .btn{padding:12px 18px;font-size:11px;letter-spacing:2px}.transcript{max-height:150px;font-size:13px}.top-bar{top:10px;right:10px}.provider-badge{font-size:10px;padding:5px 10px}.icon-btn{width:36px;height:36px;font-size:16px}
+ .hud{padding:20px 15px;gap:14px}.rings-wrapper{width:220px;height:220px}.ring-1{width:140px;height:140px}.ring-2{width:180px;height:180px}.ring-3{width:220px;height:220px}.ring-4{width:200px;height:90px}.core{width:95px;height:95px}
+ .btn{padding:10px 14px;font-size:11px;letter-spacing:1.5px}.transcript{max-height:180px;font-size:13px}.top-bar{top:10px;right:10px}.provider-badge{font-size:10px;padding:5px 10px}.icon-btn{width:36px;height:36px;font-size:15px}
  .system-readout{top:10px;left:10px;font-size:8px}.hud-data{right:10px;bottom:10px;font-size:7px}.settings{grid-template-columns:1fr}.setting-full,.setting-actions,.api-note{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important}}
@@ -124,11 +131,12 @@ body::after{
 
 <div class="top-bar">
   <div class="provider-badge" id="providerBadge">—</div>
-  <button id="toggleSettings" class="icon-btn" aria-label="ตั้งค่า" title="ตั้งค่า">⚙️</button>
+  <button id="toggleVoiceOutput" class="icon-btn" aria-label="เปิด/ปิดเสียงพูด" title="เปิด/ปิดเสียงตอบกลับ (TTS)">🔊</button>
+  <button id="toggleSettings" class="icon-btn" aria-label="ตั้งค่า" title="ตั้งค่าระบบ">⚙️</button>
 </div>
 
 <div class="hud">
-  <div class="rings-wrapper">
+  <div class="rings-wrapper" id="coreTrigger" title="คลิกเพื่อเปิด/ปิดไมโครโฟน">
     <div class="ring ring-1"></div>
     <div class="ring ring-2"></div>
     <div class="ring ring-3"></div>
@@ -156,11 +164,12 @@ body::after{
       <span class="dot"></span> ACTIVATE
     </button>
     <button id="stopBtn" class="btn ghost" aria-label="หยุดพูด" hidden>⏹ STOP</button>
+    <button id="exportBtn" class="btn ghost" aria-label="บันทึกแชท" title="ดาวน์โหลดประวัติการสนทนา">💾 LOG</button>
     <button id="clearBtn" class="btn ghost" aria-label="ล้างบทสนทนา">CLEAR</button>
   </div>
 
   <div class="text-input-row">
-    <input type="text" id="textInput" placeholder="พิมพ์คำถาม..." aria-label="พิมพ์คำถาม" />
+    <input type="text" id="textInput" placeholder="ป้อนคำสั่งหรือคำถามถึง J.A.R.V.I.S..." aria-label="พิมพ์คำถาม" />
     <button id="sendBtn" class="btn" aria-label="ส่ง">➤</button>
   </div>
 
@@ -187,6 +196,10 @@ body::after{
       <label class="setting-label" for="customUrl">CUSTOM ENDPOINT</label>
       <input type="text" id="customUrl" placeholder="https://your-server.example/v1/chat/completions" />
     </div>
+    <div class="setting-full">
+      <label class="setting-label" for="systemPromptInput">SYSTEM PERSONA (บุคลิก AI)</label>
+      <textarea id="systemPromptInput" rows="2"></textarea>
+    </div>
     <div>
       <label class="setting-label" for="langSelect">VOICE LANGUAGE</label>
       <select id="langSelect">
@@ -203,9 +216,8 @@ body::after{
       <button id="testApiBtn" class="btn ghost">TEST API</button>
     </div>
     <div class="api-note">
-      <b>หมายเหตุ:</b> API Key ถูกเก็บไว้ใน browser ของเครื่องนี้เท่านั้นตามโค้ดนี้
-      การเรียก API จาก HTML โดยตรงอาจถูกจำกัดด้วย CORS ของผู้ให้บริการบางราย
-      หากใช้จริงในงาน production ควรย้าย API Key ไป backend/proxy
+      <b>หมายเหตุ:</b> API Key ถูกเก็บไว้ใน LocalStorage ของเบราว์เซอร์นี้เท่านั้น
+      รองรับการตอบสนองแบบ Real-time Streaming และปุ่มลัด <b>[Space]</b> เพื่อเปิดไมค์
     </div>
   </div>
 </div>
@@ -219,15 +231,16 @@ body::after{
 
 <script>
 /* ============================================================
-   JARVIS MULTI-API + ENERGY MATTER
-   รักษา ID/ปุ่ม/เสียง/ระบบเดิม และเพิ่มระบบใหม่
+   JARVIS MULTI-API V2 + STREAMING + ENERGY MATTER
    ============================================================ */
 
 const core=document.getElementById('core');
+const coreTrigger=document.getElementById('coreTrigger');
 const statusEl=document.getElementById('status');
 const transcript=document.getElementById('transcript');
 const listenBtn=document.getElementById('listenBtn');
 const clearBtn=document.getElementById('clearBtn');
+const exportBtn=document.getElementById('exportBtn');
 const stopBtn=document.getElementById('stopBtn');
 const waveform=document.getElementById('waveform');
 const typing=document.getElementById('typing');
@@ -236,12 +249,14 @@ const langSelect=document.getElementById('langSelect');
 const textInput=document.getElementById('textInput');
 const sendBtn=document.getElementById('sendBtn');
 const toggleSettings=document.getElementById('toggleSettings');
+const toggleVoiceOutput=document.getElementById('toggleVoiceOutput');
 const settingsPanel=document.getElementById('settingsPanel');
 const providerBadge=document.getElementById('providerBadge');
 const providerSelect=document.getElementById('providerSelect');
 const modelSelect=document.getElementById('modelSelect');
 const customUrl=document.getElementById('customUrl');
 const customUrlWrap=document.getElementById('customUrlWrap');
+const systemPromptInput=document.getElementById('systemPromptInput');
 const temperatureInput=document.getElementById('temperature');
 const saveApiBtn=document.getElementById('saveApiBtn');
 const testApiBtn=document.getElementById('testApiBtn');
@@ -253,11 +268,32 @@ const energyPct=document.getElementById('energyPct');
 const latencyEl=document.getElementById('latency');
 
 let isListening=false, recognition=null, processing=false, currentLatency=0;
+let ttsEnabled = localStorage.getItem('jarvis_tts') !== 'false';
+
+const DEFAULT_PERSONA = 'คุณคือ JARVIS ผู้ช่วย AI อัจฉริยะ สไตล์ Iron Man ตอบสุภาพ กระชับ ตรงประเด็น เรียกผู้ใช้ว่า "ท่าน" ตอบเป็นภาษาเดียวกับที่ผู้ใช้ถาม';
 
 let conversationHistory=[{
   role:'system',
-  content:'คุณคือ JARVIS ผู้ช่วย AI อัจฉริยะ สไตล์ Iron Man ตอบสุภาพ กระชับ ตรงประเด็น เรียกผู้ใช้ว่า "ท่าน" ตอบเป็นภาษาเดียวกับที่ผู้ใช้ถาม'
+  content: localStorage.getItem('jarvis_persona') || DEFAULT_PERSONA
 }];
+
+/* ============================================================
+   HUD SOUND EFFECTS (Web Audio API)
+   ============================================================ */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq=880, type='sine', duration=0.08, vol=0.05) {
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
 
 /* ============================================================
    MULTI API CONFIG
@@ -267,7 +303,7 @@ const PROVIDERS={
     name:'Gemini Free',
     className:'gemini',
     url:'https://generativelanguage.googleapis.com/v1beta/models/',
-    models:['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-3.5-flash','gemini-3.1-flash-lite'],
+    models:['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash'],
     type:'gemini'
   },
   openai:{
@@ -281,7 +317,7 @@ const PROVIDERS={
     name:'Groq',
     className:'groq',
     url:'https://api.groq.com/openai/v1/chat/completions',
-    models:['llama-3.3-70b-versatile','llama-3.1-8b-instant','openai/gpt-oss-120b','openai/gpt-oss-20b'],
+    models:['llama-3.3-70b-versatile','llama-3.1-8b-instant','mixtral-8x7b-32768'],
     type:'openai'
   },
   openrouter:{
@@ -307,6 +343,8 @@ function loadProviderConfig(){
   langSelect.value=localStorage.getItem('jarvis_lang')||'th-TH';
   customUrl.value=localStorage.getItem('jarvis_custom_url')||'';
   temperatureInput.value=localStorage.getItem('jarvis_temperature')||'.7';
+  systemPromptInput.value=localStorage.getItem('jarvis_persona')||DEFAULT_PERSONA;
+  updateTtsButton();
   refreshProviderUI(false);
 }
 function refreshProviderUI(loadKey=true){
@@ -322,23 +360,44 @@ function refreshProviderUI(loadKey=true){
   providerBadge.textContent='● '+cfg.name;
   providerBadge.className='provider-badge '+cfg.className;
 }
-providerSelect.addEventListener('change',()=>refreshProviderUI(true));
+providerSelect.addEventListener('change',()=>{playTone(660);refreshProviderUI(true)});
 modelSelect.addEventListener('change',()=>localStorage.setItem('jarvis_'+providerSelect.value+'_model',modelSelect.value));
+
 saveApiBtn.addEventListener('click',()=>{
+  playTone(1046, 'triangle', 0.12);
   localStorage.setItem(storageKey(providerSelect.value),apiKeyInput.value.trim());
   localStorage.setItem('jarvis_provider',providerSelect.value);
   localStorage.setItem('jarvis_lang',langSelect.value);
   localStorage.setItem('jarvis_custom_url',customUrl.value.trim());
   localStorage.setItem('jarvis_temperature',temperatureInput.value);
   localStorage.setItem('jarvis_'+providerSelect.value+'_model',modelSelect.value);
+  const newPersona = systemPromptInput.value.trim() || DEFAULT_PERSONA;
+  localStorage.setItem('jarvis_persona', newPersona);
+  conversationHistory[0].content = newPersona;
   setStatus('✓ CONFIG SAVED');
   setTimeout(()=>setStatus('SYSTEM READY'),1200);
 });
-toggleSettings.addEventListener('click',()=>settingsPanel.hidden=!settingsPanel.hidden);
+
+toggleSettings.addEventListener('click',()=>{
+  playTone(780);
+  settingsPanel.hidden=!settingsPanel.hidden;
+});
+
+function updateTtsButton() {
+  toggleVoiceOutput.textContent = ttsEnabled ? '🔊' : '🔇';
+  toggleVoiceOutput.classList.toggle('muted', !ttsEnabled);
+}
+toggleVoiceOutput.addEventListener('click', () => {
+  ttsEnabled = !ttsEnabled;
+  localStorage.setItem('jarvis_tts', ttsEnabled);
+  updateTtsButton();
+  playTone(ttsEnabled ? 900 : 400);
+  if(!ttsEnabled && 'speechSynthesis' in window) speechSynthesis.cancel();
+});
 
 function getApiConfig(){
   const key=apiKeyInput.value.trim();
-  if(!key) throw new Error('กรุณาใส่ API Key ก่อนครับ');
+  if(!key) throw new Error('กรุณาใส่ API Key ก่อนครับท่าน');
   const cfg=PROVIDERS[providerSelect.value];
   if(!cfg) throw new Error('ไม่พบ Provider');
   if(providerSelect.value==='custom' && !customUrl.value.trim()) throw new Error('กรุณาใส่ Custom Endpoint');
@@ -354,59 +413,101 @@ function buildOpenAIHeaders(cfg){
   return h;
 }
 
-async function callOpenAICompatible(cfg,messages){
-  const url=providerSelect.value==='custom'?cfg.customUrl:cfg.url;
-  const body={
-    model:cfg.model,
-    messages,
-    temperature:Number(temperatureInput.value)||.7,
-    max_tokens:500
-  };
-  const res=await fetch(url,{method:'POST',headers:buildOpenAIHeaders(cfg),body:JSON.stringify(body)});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok) throw new Error(data.error?.message||data.message||`HTTP ${res.status}`);
-  const reply=data.choices?.[0]?.message?.content;
-  if(!reply) throw new Error('API ไม่ส่งข้อความตอบกลับ');
-  return String(reply).trim();
-}
-
 /* ============================================================
-   GEMINI API FUNCTION (Free Tier / v1beta)
+   STREAMING API CALLS (OpenAI Compatible & Gemini)
    ============================================================ */
-async function callGemini(cfg,messages){
-  const url=PROVIDERS.gemini.url+encodeURIComponent(cfg.model)+':generateContent?key='+encodeURIComponent(cfg.key);
-  
-  // แปลงข้อความบทสนทนาให้ตรงโครงสร้าง Gemini
-  const contents=messages.filter(m=>m.role!=='system').map(m=>({
-    role:m.role==='assistant'?'model':'user',
-    parts:[{text:m.content}]
-  }));
-  
-  const system=messages.find(m=>m.role==='system');
-  const body={contents};
-  
-  if(system) body.systemInstruction={parts:[{text:system.content}]};
-  body.generationConfig={
-    temperature:Number(temperatureInput.value)||.7,
-    maxOutputTokens:500
+async function streamOpenAICompatible(cfg, messages, onChunk) {
+  const url = providerSelect.value === 'custom' ? cfg.customUrl : cfg.url;
+  const body = {
+    model: cfg.model,
+    messages,
+    temperature: Number(temperatureInput.value) || 0.7,
+    max_tokens: 800,
+    stream: true
   };
-  
-  const res=await fetch(url,{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(body)
-  });
-  
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok) throw new Error(data.error?.message||`HTTP ${res.status}`);
-  
-  const reply=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim();
-  if(!reply) throw new Error('Gemini ไม่ส่งข้อความตอบกลับ');
-  return reply;
+  const res = await fetch(url, { method: 'POST', headers: buildOpenAIHeaders(cfg), body: JSON.stringify(body) });
+  if (!res.ok) {
+    const errData = await res.json().catch(() => ({}));
+    throw new Error(errData.error?.message || errData.message || `HTTP ${res.status}`);
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder('utf-8');
+  let fullText = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const chunk = decoder.decode(value, { stream: true });
+    const lines = chunk.split('\n').filter(line => line.trim() !== '');
+    for (const line of lines) {
+      if (line === 'data: [DONE]') break;
+      if (line.startsWith('data: ')) {
+        try {
+          const json = JSON.parse(line.slice(6));
+          const content = json.choices?.[0]?.delta?.content || '';
+          if (content) {
+            fullText += content;
+            onChunk(fullText);
+          }
+        } catch (e) {}
+      }
+    }
+  }
+  return fullText;
 }
 
-async function callProvider(cfg,messages){
-  return cfg.type==='gemini'?callGemini(cfg,messages):callOpenAICompatible(cfg,messages);
+async function streamGemini(cfg, messages, onChunk) {
+  const url = `${PROVIDERS.gemini.url}${encodeURIComponent(cfg.model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(cfg.key)}`;
+  const contents = messages.filter(m => m.role !== 'system').map(m => ({
+    role: m.role === 'assistant' ? 'model' : 'user',
+    parts: [{ text: m.content }]
+  }));
+  const system = messages.find(m => m.role === 'system');
+  const body = {
+    contents,
+    generationConfig: {
+      temperature: Number(temperatureInput.value) || 0.7,
+      maxOutputTokens: 800
+    }
+  };
+  if (system) body.systemInstruction = { parts: [{ text: system.content }] };
+
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!res.ok) {
+    const errData = await res.json().catch(() => ({}));
+    throw new Error(errData.error?.message || `HTTP ${res.status}`);
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder('utf-8');
+  let fullText = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const chunk = decoder.decode(value, { stream: true });
+    const lines = chunk.split('\n');
+    for (const line of lines) {
+      if (line.startsWith('data: ')) {
+        try {
+          const json = JSON.parse(line.slice(6));
+          const textPart = json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (textPart) {
+            fullText += textPart;
+            onChunk(fullText);
+          }
+        } catch (e) {}
+      }
+    }
+  }
+  return fullText;
+}
+
+async function callProviderStream(cfg, messages, onChunk) {
+  return cfg.type === 'gemini'
+    ? streamGemini(cfg, messages, onChunk)
+    : streamOpenAICompatible(cfg, messages, onChunk);
 }
 
 async function testConnection(){
@@ -415,14 +516,18 @@ async function testConnection(){
   setStatus('⚙ TESTING API...');
   testApiBtn.disabled=true;
   const t=performance.now();
+  const msgEl = createMessageElement('ai', 'กำลังทดสอบการเชื่อมต่อ...');
   try{
-    const reply=await callProvider(cfg,[...conversationHistory,{role:'user',content:'ตอบคำว่า TEST สำเร็จ สั้น ๆ'}]);
+    const reply=await callProviderStream(cfg,[...conversationHistory,{role:'user',content:'ตอบคำว่า "ระบบพร้อมใช้งานครับท่าน" สั้นๆ'}], (partial) => {
+      updateMessageElement(msgEl, partial);
+    });
     currentLatency=Math.round(performance.now()-t);
     latencyEl.textContent=currentLatency+' ms';
-    addMessage('ai','✓ API ONLINE: '+reply);
+    playTone(1200, 'sine', 0.15);
     setStatus('API ONLINE');
   }catch(e){
-    addMessage('ai','❌ API TEST: '+friendlyError(e));
+    updateMessageElement(msgEl, '❌ API TEST: '+friendlyError(e));
+    playTone(300, 'sawtooth', 0.2);
     setStatus('API ERROR');
   }finally{
     testApiBtn.disabled=false;
@@ -434,8 +539,8 @@ function friendlyError(err){
   const s=String(err?.message||err).toLowerCase();
   if(s.includes('quota')||s.includes('billing')||s.includes('credit')) return 'เครดิต/โควตา API ไม่เพียงพอ';
   if(s.includes('401')||s.includes('403')||s.includes('api key')||s.includes('invalid')) return 'API Key ไม่ถูกต้องหรือไม่มีสิทธิ์';
-  if(s.includes('cors')) return 'ผู้ให้บริการบล็อกการเรียกจาก browser (CORS) ต้องใช้ backend/proxy';
-  if(s.includes('429')) return 'คำขอเกินโควตารายนาที (Rate Limit Error 429) กรุณารอสักครู่';
+  if(s.includes('cors')) return 'ผู้ให้บริการบล็อกการเรียกจาก browser (CORS)';
+  if(s.includes('429')) return 'คำขอเกินโควตารายนาที (Rate Limit 429) กรุณารอสักครู่';
   return err?.message||'ไม่ทราบสาเหตุ';
 }
 
@@ -444,11 +549,12 @@ function friendlyError(err){
    ============================================================ */
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SpeechRecognition){
-  setStatus('⚠ เบราว์เซอร์ไม่รองรับ กรุณาใช้ Chrome/Edge');listenBtn.disabled=true;
+  setStatus('⚠ เบราว์เซอร์ไม่รองรับเสียง กรุณาใช้ Chrome/Edge');listenBtn.disabled=true;
 }else{
   recognition=new SpeechRecognition();
   recognition.continuous=false;recognition.interimResults=true;recognition.lang=langSelect.value;
   recognition.onstart=()=>{
+    playTone(880, 'sine', 0.1);
     isListening=true;core.classList.add('listening');core.classList.remove('speaking','error','processing');
     waveform.classList.add('active');listenBtn.classList.add('active');systemState.textContent='LISTENING';matterState.textContent='RESPONDING';setStatus('🎤 กำลังฟัง...');
   };
@@ -465,6 +571,7 @@ if(!SpeechRecognition){
 }
 function startListening(){
   if(!recognition)return;
+  if('speechSynthesis' in window) speechSynthesis.cancel();
   recognition.lang=langSelect.value;
   try{recognition.start()}catch(e){console.warn('Recognition already started')}
 }
@@ -475,40 +582,90 @@ function stopListening(){
 }
 function setStatus(t){statusEl.textContent=t}
 
-function addMessage(role,text){
-  const div=document.createElement('div');div.className='msg '+role;
-  div.innerHTML=`<span class="label">${role==='user'?'YOU:':'JARVIS:'}</span>${escapeHtml(text)}`;
-  transcript.appendChild(div);transcript.scrollTop=transcript.scrollHeight;
+/* ============================================================
+   FORMATTER & MESSAGE RENDERER
+   ============================================================ */
+function formatRichText(str) {
+  let safe = escapeHtml(str);
+  // แปลง **ตัวหนา** และ `โค้ด`
+  safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+  safe = safe.replace(/\n/g, '<br>');
+  return safe;
 }
+
+function createMessageElement(role, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = `<span class="label">${role === 'user' ? 'YOU:' : 'JARVIS:'}</span><span class="content">${formatRichText(text)}</span>`;
+  transcript.appendChild(div);
+  transcript.scrollTop = transcript.scrollHeight;
+  return div;
+}
+
+function updateMessageElement(div, newText) {
+  const contentSpan = div.querySelector('.content');
+  if (contentSpan) {
+    contentSpan.innerHTML = formatRichText(newText);
+    transcript.scrollTop = transcript.scrollHeight;
+  }
+}
+
+function addMessage(role, text) {
+  return createMessageElement(role, text);
+}
+
 function escapeHtml(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 async function handleUserInput(text){
   if(!text||!text.trim()||processing)return;
   addMessage('user',text);
   let cfg;
-  try{cfg=getApiConfig()}catch(e){speak('กรุณาใส่ API Key ก่อนครับ');addMessage('ai','⚠ '+e.message);settingsPanel.hidden=false;return}
+  try{cfg=getApiConfig()}catch(e){speak('กรุณาใส่ API Key ก่อนครับท่าน');addMessage('ai','⚠ '+e.message);settingsPanel.hidden=false;return}
+  
   processing=true;core.classList.add('processing');core.classList.remove('error');typing.hidden=false;stopBtn.hidden=true;
   systemState.textContent='PROCESSING';matterState.textContent='FLOWING';setStatus('⚙ กำลังประมวลผล...');
   conversationHistory.push({role:'user',content:text});
-  const t=performance.now();let reply=null,lastError=null;
+  
+  const t=performance.now();
+  let reply='', lastError=null;
+  let aiMsgEl = null;
+
   try{
-    reply=await callProvider(cfg,conversationHistory);
+    reply = await callProviderStream(cfg, conversationHistory, (partialText) => {
+      if (!aiMsgEl) {
+        typing.hidden = true;
+        aiMsgEl = createMessageElement('ai', partialText);
+      } else {
+        updateMessageElement(aiMsgEl, partialText);
+      }
+    });
   }catch(e){
     lastError=e;
   }
-  currentLatency=Math.round(performance.now()-t);latencyEl.textContent=currentLatency+' ms';
+
+  currentLatency=Math.round(performance.now()-t);
+  latencyEl.textContent=currentLatency+' ms';
   typing.hidden=true;processing=false;core.classList.remove('processing');
+
   if(reply){
-    conversationHistory.push({role:'assistant',content:reply});addMessage('ai',reply);speak(reply);
+    conversationHistory.push({role:'assistant',content:reply});
+    speak(reply);
   }else{
     const msg=friendlyError(lastError);
-    addMessage('ai','❌ '+msg);setStatus('SYSTEM ERROR');systemState.textContent='ERROR';matterState.textContent='UNSTABLE';core.classList.add('error');
+    if(aiMsgEl) updateMessageElement(aiMsgEl, '❌ '+msg);
+    else addMessage('ai','❌ '+msg);
+    playTone(250, 'sawtooth', 0.25);
+    setStatus('SYSTEM ERROR');systemState.textContent='ERROR';matterState.textContent='UNSTABLE';core.classList.add('error');
     setTimeout(()=>{core.classList.remove('error');systemState.textContent='ONLINE';matterState.textContent='STABLE';setStatus('SYSTEM READY')},2500);
   }
 }
 
 function speak(text){
-  if(!('speechSynthesis'in window))return;
+  if(!ttsEnabled || !('speechSynthesis'in window)) {
+    systemState.textContent='ONLINE';matterState.textContent='STABLE';setStatus('SYSTEM READY');
+    return;
+  }
   speechSynthesis.cancel();
   const clean=String(text).replace(/[*_`#>]/g,'').replace(/[\u{1F300}-\u{1FAFF}]/gu,'');
   const utter=new SpeechSynthesisUtterance(clean);utter.lang=langSelect.value;utter.rate=1.05;utter.pitch=.95;utter.volume=1;
@@ -522,30 +679,67 @@ function speak(text){
 }
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
 
-listenBtn.addEventListener('click',()=>{
+/* ============================================================
+   CONTROLS & EVENTS
+   ============================================================ */
+function toggleMic() {
   if(!recognition){alert('เบราว์เซอร์ไม่รองรับ Web Speech API\nกรุณาใช้ Chrome หรือ Edge');return}
   isListening?recognition.stop():startListening();
+}
+listenBtn.addEventListener('click', toggleMic);
+coreTrigger.addEventListener('click', toggleMic);
+
+stopBtn.addEventListener('click',()=>{
+  playTone(500);
+  speechSynthesis.cancel();stopBtn.hidden=true;core.classList.remove('speaking');waveform.classList.remove('active');systemState.textContent='ONLINE';matterState.textContent='STABLE';setStatus('SYSTEM READY');
 });
-stopBtn.addEventListener('click',()=>{speechSynthesis.cancel();stopBtn.hidden=true;core.classList.remove('speaking');waveform.classList.remove('active');systemState.textContent='ONLINE';matterState.textContent='STABLE';setStatus('SYSTEM READY')});
-clearBtn.addEventListener('click',()=>{transcript.innerHTML='';conversationHistory=conversationHistory.slice(0,1);setStatus('SYSTEM READY')});
-sendBtn.addEventListener('click',()=>{const t=textInput.value.trim();if(t){handleUserInput(t);textInput.value=''}});
+
+clearBtn.addEventListener('click',()=>{
+  playTone(440);
+  transcript.innerHTML='';
+  conversationHistory=conversationHistory.slice(0,1);
+  setStatus('MEMORY CLEARED');
+  setTimeout(()=>setStatus('SYSTEM READY'),1000);
+});
+
+exportBtn.addEventListener('click',()=>{
+  if(conversationHistory.length <= 1) {
+    setStatus('⚠ ไม่มีประวัติการสนทนา');
+    setTimeout(()=>setStatus('SYSTEM READY'),1200);
+    return;
+  }
+  playTone(950);
+  const textLog = conversationHistory.slice(1).map(m => `[${m.role.toUpperCase()}]\n${m.content}\n`).join('\n-------------------\n');
+  const blob = new Blob([textLog], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `JARVIS-LOG-${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+});
+
+sendBtn.addEventListener('click',()=>{
+  const t=textInput.value.trim();
+  if(t){playTone(700, 'sine', 0.05);handleUserInput(t);textInput.value=''}
+});
 textInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendBtn.click()}});
 langSelect.addEventListener('change',()=>{localStorage.setItem('jarvis_lang',langSelect.value);if(recognition)recognition.lang=langSelect.value});
 
 document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
-  if(e.code==='Space'){e.preventDefault();listenBtn.click()}
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.target.tagName==='TEXTAREA')return;
+  if(e.code==='Space'){e.preventDefault();toggleMic()}
   if(e.key==='Escape'){speechSynthesis.cancel();stopBtn.hidden=true;core.classList.remove('speaking');waveform.classList.remove('active');setStatus('SYSTEM READY')}
-  if(e.key==='c'||e.key==='C')clearBtn.click();
 });
 
 /* ============================================================
-   ENERGY MATTER FIELD
-   มวลสารอนุภาค + เส้นพลังงาน + orbital flow
+   ENERGY MATTER FIELD (COMPLETED & UPGRADED)
+   มวลสารอนุภาค + เส้นพลังงาน + แรงดึงดูดตามเมาส์และสถานะระบบ
    ============================================================ */
 const canvas=document.getElementById('energyCanvas'),ctx=canvas.getContext('2d');
 let W=0,H=0,dpr=1,particles=[],mouse={x:-9999,y:-9999,active:false},energyLevel=.74;
-const PARTICLES=Math.min(150,Math.max(85,Math.floor(window.innerWidth/10)));
+const PARTICLES=Math.min(130,Math.max(70,Math.floor(window.innerWidth/11)));
+
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
+window.addEventListener('mouseleave', () => { mouse.active = false; });
 
 function resizeCanvas(){
   dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
@@ -554,100 +748,101 @@ function resizeCanvas(){
   for(let i=0;i<PARTICLES;i++)particles.push(makeParticle(i));
   particleCount.textContent=particles.length;
 }
+
 function makeParticle(i){
   const a=Math.random()*Math.PI*2;
-  const radius=90+Math.random()*Math.min(W,H)*.42;
+  const radius=80+Math.random()*Math.min(W,H)*.45;
   return{
-    angle:a,radius,x:W/2+Math.cos(a)*radius,y:H/2+Math.sin(a)*radius*.68,
-    size:.7+Math.random()*2.1,alpha:.15+Math.random()*.7,
-    speed:(.0008+Math.random()*.0022)*(Math.random()>.5?1:-1),
-    drift:.3+Math.random()*1.4,phase:Math.random()*Math.PI*2,
-    orbit:.7+Math.random()*.7
+    angle:a,radius,baseRadius:radius,
+    x:W/2+Math.cos(a)*radius,y:H/2+Math.sin(a)*radius*.7,
+    size:.8+Math.random()*2,alpha:.2+Math.random()*.65,
+    speed:(.001+Math.random()*.0025)*(Math.random()>.5?1:-1),
+    phase:Math.random()*Math.PI*2,
+    orbit:.65+Math.random()*.65
   };
 }
+
+function getCoreColor() {
+  if (processing) return '255, 255, 255';
+  if (isListening) return '255, 51, 102';
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking) return '0, 255, 170';
+  return '0, 212, 255';
+}
+
 function drawEnergyMatter(time){
   ctx.clearRect(0,0,W,H);
-  const cx=W/2,cy=H/2;
-  const activity=processing?1.45:(isListening?1.25:(speechSynthesis.speaking?1.35:1));
-  const attract=processing?1.8:1;
-  energyLevel=.65+.12*Math.sin(time*.0013)+(speechSynthesis.speaking?.2:0);
-  energyPct.textContent=Math.round(Math.max(0,Math.min(100,energyLevel*100)))+'%';
-  fieldPct.textContent=Math.round(88+10*Math.sin(time*.0007))+'%';
+  const cx=W/2, cy=H/2;
+  const isSpeaking = typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking;
+  const activity = processing ? 2.4 : (isListening ? 1.6 : (isSpeaking ? 1.8 : 1));
+  const rgb = getCoreColor();
 
-  for(let i=0;i<particles.length;i++){
-    const p=particles[i];
-    p.angle+=p.speed*activity;
-    const wobble=Math.sin(time*.001*p.drift+p.phase)*18;
-    let r=p.radius+wobble;
-    if(processing)r*=.88+Math.sin(time*.002+p.phase)*.05;
-    p.x=cx+Math.cos(p.angle)*r;
-    p.y=cy+Math.sin(p.angle)*r*.62;
+  // อัปเดตตัวเลข HUD ด้านขวาล่าง
+  energyLevel = .68 + .15 * Math.sin(time * .0015) + (activity - 1) * .12;
+  energyPct.textContent = Math.min(100, Math.round(energyLevel * 100)) + '%';
+  fieldPct.textContent = processing ? '94%' : (isListening ? '98%' : '100%');
 
-    if(mouse.active){
-      const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);
-      if(d<180){p.x+=dx*.002;p.y+=dy*.002}
+  for(let i=0; i<particles.length; i++){
+    const p = particles[i];
+    p.angle += p.speed * activity;
+
+    // ระยะวงโคจรหดเข้าแกนกลางเวลาประมวลผล
+    const targetRadius = processing ? p.baseRadius * 0.65 : p.baseRadius;
+    p.radius += (targetRadius - p.radius) * 0.05;
+
+    const waveOffset = Math.sin(time * 0.002 + p.phase) * 12;
+    let tx = cx + Math.cos(p.angle) * (p.radius + waveOffset);
+    let ty = cy + Math.sin(p.angle) * (p.radius * p.orbit + waveOffset);
+
+    // ปฏิกิริยากับเมาส์
+    if (mouse.active) {
+      const dx = mouse.x - tx;
+      const dy = mouse.y - ty;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 140) {
+        const force = (140 - dist) / 140;
+        tx -= dx * force * 0.25;
+        ty -= dy * force * 0.25;
+      }
     }
 
-    const pulse=.55+.45*Math.sin(time*.003+p.phase);
+    p.x += (tx - p.x) * 0.12;
+    p.y += (ty - p.y) * 0.12;
+
+    // วาดจุดอนุภาค
     ctx.beginPath();
-    ctx.arc(p.x,p.y,p.size*(.8+pulse*.5),0,Math.PI*2);
-    ctx.fillStyle=`rgba(0,212,255,${p.alpha*(.55+pulse*.45)})`;
-    ctx.shadowBlur=10;ctx.shadowColor='#00d4ff';ctx.fill();
+    ctx.arc(p.x, p.y, p.size * (processing ? 1.2 : 1), 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+    ctx.fill();
 
-    if(i%2===0){
-      const tail=12+18*pulse;
-      ctx.beginPath();ctx.moveTo(p.x,p.y);
-      ctx.lineTo(p.x-Math.cos(p.angle)*tail,p.y-Math.sin(p.angle)*tail*.62);
-      ctx.strokeStyle=`rgba(0,212,255,${p.alpha*.18})`;ctx.lineWidth=.6;ctx.stroke();
-    }
-  }
-
-  /* dynamic connections */
-  for(let i=0;i<particles.length;i+=2){
-    for(let j=i+1;j<Math.min(i+9,particles.length);j++){
-      const a=particles[i],b=particles[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
-      if(d<115){
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-        ctx.strokeStyle=`rgba(0,212,255,${(1-d/115)*.12})`;ctx.lineWidth=.6;ctx.stroke();
+    // วาดเส้นใยเชื่อมอนุภาคที่อยู่ใกล้กัน (Neural Mesh)
+    for(let j=i+1; j<particles.length; j++){
+      const p2 = particles[j];
+      const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+      if (d < 85) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = `rgba(${rgb}, ${(1 - d/85) * 0.22})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
       }
     }
   }
 
-  /* energy tendrils flowing around the core */
-  for(let k=0;k<7;k++){
-    const base=time*.0007*(k%2?-.8:.65)+k;
-    ctx.beginPath();
-    for(let s=0;s<=90;s++){
-      const a=base+s*.075;
-      const r=150+s*1.15+Math.sin(time*.002+s*.15+k)*10;
-      const x=cx+Math.cos(a)*r;
-      const y=cy+Math.sin(a)*r*.52;
-      s===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
-    }
-    ctx.strokeStyle=`rgba(${k%2?0:80},${k%2?255:212},${k%2?170:255},${.07+energyLevel*.06})`;
-    ctx.lineWidth=1.1;ctx.shadowBlur=12;ctx.shadowColor=k%2?'#00ffaa':'#00d4ff';ctx.stroke();
-  }
-  ctx.shadowBlur=0;
   requestAnimationFrame(drawEnergyMatter);
 }
-canvas.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.active=true});
-canvas.addEventListener('pointerleave',()=>mouse.active=false);
-window.addEventListener('resize',resizeCanvas);
 
-/* ============================================================
-   INIT
-   ============================================================ */
-loadProviderConfig();
+// เริ่มต้นระบบทั้งหมด
+window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
+loadProviderConfig();
 requestAnimationFrame(drawEnergyMatter);
-console.log('%c🤖 JARVIS Multi-API System Online','color:#00d4ff;font-size:16px;font-weight:bold');
-console.log('Providers: Gemini (Free) / OpenAI / Groq / OpenRouter / Custom');
-console.log('Energy Matter Field: ONLINE');
 
-if(!apiKeyInput.value){
-  settingsPanel.hidden=false;
-  providerBadge.textContent='⚙ ใส่ API Key';
-  providerBadge.className='provider-badge';
+// ทักทายเริ่มต้นหากมี API Key อยู่แล้ว
+if(localStorage.getItem(storageKey(providerSelect.value))) {
+  addMessage('ai', 'ระบบพร้อมปฏิบัติการครับท่าน สามารถพิมพ์คำสั่งหรือกด **ACTIVATE** เพื่อสั่งการด้วยเสียงได้เลยครับ');
+} else {
+  addMessage('ai', 'ยินดีต้อนรับครับท่าน กรุณากดปุ่ม ⚙️ มุมขวาบนเพื่อตั้งค่า **API Key** ก่อนเริ่มใช้งานครับ');
 }
 </script>
 </body>
